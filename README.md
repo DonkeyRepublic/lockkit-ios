@@ -94,3 +94,15 @@ bike locks. Consult the API reference for the relevant documentation of:
 * `LockKit.lock(lockName:onStatusChanged:onResult:)`
 * `LockKit.prepareEndRental(lockName:onStatusChanged:onResult:)`
 * `LockKit.finalizeLock(lockName:)`
+
+The `lockName` you pass selects the lock type:
+
+| Lock | `lockName` | `eKey` | `passkey` |
+|------|------------|--------|-----------|
+| AXA | device name, starting with `AXA:` | rental e-key | rental passkey |
+| Linka | Bluetooth device address (e.g. `D2:3C:29:36:8C:E1`) | rental lock access token | empty string |
+
+Any name that doesn't start with `AXA:` is treated as a Linka lock address, so make sure
+to pass the Bluetooth address (not an `AXA:…` name) for Linka locks.
+
+All lock methods must be called from the main thread.

@@ -3607,7 +3607,7 @@
       "kind": "StringLiteral",
       "offset": 274,
       "length": 7,
-      "value": "\"1.1.0\""
+      "value": "\"1.4.5\""
     },
     {
       "filePath": "\/Users\/vagrant\/git\/Sources\/DonkeyLockKit\/Internal\/Environment.swift",

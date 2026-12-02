@@ -1,5 +1,31 @@
 # Changelog
 
+## v1.4.5 - 2026-12-02
+
+* Fixed `unlock(...)`, `lock(...)` and `prepareEndRental(...)` on AXA locks
+  stalling after the connection was established (last status update:
+  `readingLockData`) and only completing with `fullTimeout` after 80 seconds.
+  Service discovery could be requested before the lock's Bluetooth delegate was
+  registered, in which case the request was silently dropped. The delegate is
+  now always registered first.
+* Fixed a race where replacing a lock's Bluetooth connection handler (e.g. when
+  the lock becomes ready for commands) could remove the new handler and
+  silently drop all further Bluetooth calls to that lock.
+* The SDK now logs its correct version on `initializeSDK(...)` (it previously
+  always logged `1.1.0`).
+* Linka locks: `unlock(...)`, `lock(...)` and `prepareEndRental(...)` now
+  complete with `fullTimeout` after 80 seconds if the lock never responds,
+  instead of potentially never completing.
+* Linka locks: `onStatusChanged` now reports progress (`searching`,
+  `connecting`, `connected`, `sendingCommand`); previously Linka locks never
+  sent status updates.
+* Linka locks: operations are now logged through the SDK's log (respecting
+  `LockKit.shared.set(logLevel:)`), including errors reported by the Linka SDK
+  and requests it rejects.
+* Documented how to pass Linka locks to `initializeLock(...)`: the Bluetooth
+  device address as `lockName`, the rental's lock access token as `eKey` and
+  an empty `passkey`.
+
 ## v1.4.4 - 2026-06-08
 
 * Fixed `initializeSDK(...)`, `initializeLock(...)`, `finalizeLock(...)` and the
